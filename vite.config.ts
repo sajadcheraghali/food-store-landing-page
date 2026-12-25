@@ -6,8 +6,10 @@ import path from 'path'
 
 
 // https://vite.dev/config/
-export default defineConfig({
-  base: '/food-store-landing-page/', //if we want to use githubPage for host , we add this line
+export default defineConfig(({ command }) =>({
+  base: command === 'serve' //if we want to use githubPage for host , we add this line
+  ? '/'
+    : '/food-store-landing-page/',
   plugins: [
     react(),
     tailwindcss(),
@@ -18,4 +20,4 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-})
+}))
